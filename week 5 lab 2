@@ -1,0 +1,45 @@
+counter = 1000
+def add_inventory_item():
+    item_details = []
+    while True:
+        global counter
+        item_name = input("Enter Item Name: ")
+        quantity = int(input("Quantity: "))
+        item_price = float(input("Enter Item Price: "))
+        
+        item_id = counter
+        counter += 1
+        
+        current_item = (item_name, item_id, quantity, item_price)
+        item_details.append(current_item)
+    
+        done = input("Type 'done' to quit, press Enter to add another: ")
+        if done == "done":
+            break
+    return item_details
+ 
+inventory_item = add_inventory_item()
+
+for item in inventory_item:
+    name = item[0].capitalize()
+    item_id = item[1]
+    qty = item[2]
+    price = item[3]
+
+print(f"""
+Item Name: {name}
+Item ID: {item_id}
+Quantity: {qty}
+Price per Item: {price}""")
+
+def calculate_total_value(inventory_list):
+    total = 0.0
+    total += item[2] * item[3]
+    print(f"Total Value: ${total:.2f}")
+    return total
+
+total_value= calculate_total_value(inventory_item)
+
+
+
+
