@@ -38,7 +38,7 @@ def calculate_total_value():
         price = item[3]
         subtotal = qty * price
         total += subtotal
-    print(f"The total is: {total}") 
+    print(f"The total is: ${total}") 
     return total
 
 total = calculate_total_value()
@@ -73,7 +73,7 @@ def display_inventory_item(inventory_list, total):
     Item Name: {name.capitalize()}
     Item ID: {item_id}
     Quantity: {qty}
-    Price per Item: {price}
-    Total: {total}""")
+    Price per Item: ${price}
+    Total: ${total}""")
 
 display_inventory_item(inventory_item, total)
